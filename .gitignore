@@ -1,0 +1,11 @@
+# Environment / secrets — NEVER commit your real API key
+.env
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# OS junk
+.DS_Store
+Thumbs.db

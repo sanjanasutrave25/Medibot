@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MediBot — Ask about symptoms, medicines &amp; diet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="chart-header">
+    <div class="chart-header__id">
+      <svg class="logo-badge" viewBox="0 0 48 48" aria-label="MediBot logo">
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4C5FFF" />
+            <stop offset="1" stop-color="#17C3A6" />
+          </linearGradient>
+        </defs>
+        <circle cx="24" cy="24" r="24" fill="url(#logoGrad)" />
+        <path d="M9 26 L16 26 L19 15 L24 33 L28 20 L31 26 L39 26"
+              fill="none" stroke="white" stroke-width="2.6"
+              stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div>
+        <h1>MediBot</h1>
+        <p class="chart-header__sub">Symptoms · Medicines · Diet</p>
+      </div>
+    </div>
+    <svg class="pulse-line" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+      <polyline id="pulsePoly" points="0,20 140,20 155,4 170,36 185,20 600,20" />
+    </svg>
+  </header>
+
+  <div class="caution-strip">
+    <span class="caution-strip__icon">+</span>
+    General health information only — not a diagnosis. Always confirm with a doctor or pharmacist.
+  </div>
+
+  <main class="chat-shell">
+    <div class="chat-log" id="chatLog">
+      <div class="msg msg--bot">
+        <svg class="msg__avatar" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="24" fill="url(#logoGrad)" />
+          <path d="M9 26 L16 26 L19 15 L24 33 L28 20 L31 26 L39 26"
+                fill="none" stroke="white" stroke-width="2.6"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="msg__col">
+          <div class="msg__bubble">
+            Hi, I'm MediBot. Send me a symptom in text, snap a photo of a medicine strip or prescription, record a voice note, or upload a medical report (PDF) — I'll break down what it is, what any medicines are for, and what to eat or avoid.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="typing" id="typingIndicator" hidden>
+      <svg class="msg__avatar" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="24" fill="url(#logoGrad)" />
+        <path d="M9 26 L16 26 L19 15 L24 33 L28 20 L31 26 L39 26"
+              fill="none" stroke="white" stroke-width="2.6"
+              stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div class="typing__dots"><span></span><span></span><span></span></div>
+    </div>
+  </main>
+
+  <footer class="pad">
+    <div class="pad__tabs" role="tablist" aria-label="Input mode">
+      <button class="tab is-active" data-mode="text" role="tab" aria-selected="true">💬 Text</button>
+      <button class="tab" data-mode="image" role="tab" aria-selected="false">📷 Photo</button>
+      <button class="tab" data-mode="audio" role="tab" aria-selected="false">🎙️ Voice</button>
+      <button class="tab" data-mode="report" role="tab" aria-selected="false">🩺 Report</button>
+    </div>
+
+    <div class="pad__row">
+      <input type="file" id="fileInput" accept="image/*" hidden />
+      <button class="pad__attach" id="attachBtn" hidden title="Attach file" type="button">📎</button>
+      <span class="pad__filename" id="fileName" hidden></span>
+
+      <button class="pad__mic" id="micBtn" hidden type="button" title="Record voice note">
+        <span id="micIcon">●</span>
+      </button>
+
+      <textarea
+        id="messageInput"
+        class="pad__input"
+        rows="1"
+        placeholder="Describe a symptom, ask about a medicine, or add a note about your photo…"
+      ></textarea>
+
+      <button class="pad__send" id="sendBtn" type="button" title="Send">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3L3 11.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
