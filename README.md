@@ -25,7 +25,7 @@ It's built with:
   1. Go to https://aistudio.google.com/apikey
   2. Sign in with any Google account
   3. Click "Create API key"
-  4. Copy the key (starts with `AIza...`)
+  4. Copy the key 
 
 ### Install ffmpeg
 - **Windows:** `winget install ffmpeg` (or download from https://ffmpeg.org/download.html and add it to your PATH)
@@ -121,26 +121,3 @@ Then open **http://localhost:5500** in your browser.
 4. MediBot replies with a structured, fast answer: what it found, medicines + their uses/drawbacks, diet tips, and a direct answer — always ending with a reminder to check with a doctor.
 
 ---
-
-## 6. Making it faster / customizing
-
-- **Response length:** in `backend/main.py`, lower `max_output_tokens` in `call_gemini()` (currently 900) for shorter/faster replies.
-- **Model:** change `MODEL_NAME` in `backend/.env` — `gemini-2.5-flash` is the recommended free-tier default; `gemini-2.0-flash` and `gemini-2.5-flash-lite` are other free options with different rate limits.
-- **Free tier limits:** Gemini's free tier has a daily request cap and a requests-per-minute limit (check your exact numbers at https://aistudio.google.com/). If you hit a `429` error, you've hit the limit for the day/minute — just wait and try again, no payment needed.
-- **Speech recognition:** currently uses Google's free web speech API (no key needed, works out of the box, but requires an internet connection and has light rate limits). For heavier use, swap in a paid speech-to-text API inside `transcribe_audio()`.
-- **Styling:** all colors/fonts are CSS variables at the top of `frontend/style.css` — change `--teal`, `--amber`, etc. to re-theme instantly.
-- **Deploying online:** host `backend/` on any Python host (Render, Railway, Fly.io, a VPS) and update `API_BASE` at the top of `frontend/app.js` to your deployed backend URL, then host the `frontend/` folder as a static site (Netlify, Vercel, GitHub Pages, etc.).
-
----
-
-## 7. Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| Status dot is red / "server offline" | Backend isn't running — check the `uvicorn` terminal for errors. |
-| "no API key set on server" | Your `.env` file is missing or the key wasn't pasted in — check `backend/.env` has `GEMINI_API_KEY=AIza...`. |
-| `ModuleNotFoundError: No module named 'aifc'` | Python 3.13+ removed this module and `SpeechRecognition` still needs it. Run `pip install standard-aifc audioop-lts` inside your venv, or use Python 3.11/3.12 instead. |
-| `429` error from Gemini | You've hit the free tier's rate/daily limit — wait a bit and retry, it resets automatically (no payment needed). |
-| Mic button does nothing | Browser blocked microphone permission — check the address bar's permission icon, or serve the frontend via `http://localhost` instead of opening the file directly. |
-| PDF upload fails with "couldn't read text" | The PDF is a scanned image, not real text — try uploading it as a photo in **Report** mode instead (it'll be sent as an image). |
-| CORS / network errors in the browser console | Confirm `API_BASE` in `frontend/app.js` matches the address the backend printed (default `http://localhost:8000`). |
